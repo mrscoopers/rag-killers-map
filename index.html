@@ -216,7 +216,9 @@ function hop(x,y,pose,done){
   anim=requestAnimationFrame(step);
 }
 function speak(c,line){
-  if(!S.pinned)tip.classList.remove('on');
+  // One text box at a time: an open card (tapped, or hovered in the same group) or the RAG card wins over Qbot's line.
+  if(rag.classList.contains('on'))return;
+  if(tip.classList.contains('on')){if(S.pinned||S.tipC===c.id)return;tip.classList.remove('on')}
   say.innerHTML=`<b>${esc(c.name)}</b>${esc(line)}`;say.classList.add('on');
   if(isMob()){say.style.left='';say.style.top='';return}
   const fr=fig.getBoundingClientRect(), k=fr.width/W, sw=say.offsetWidth, sh=say.offsetHeight, qh=G.qh*k;
@@ -234,7 +236,7 @@ function goHome(){S.cur=null;say.classList.remove('on');hop(G.home[0],G.home[1],
 // tooltip
 let hideT=null;
 function showTip(id,el){
-  const it=D.byId[id]; clearTimeout(hideT); rag.classList.remove('on'); say.classList.remove('on');
+  const it=D.byId[id]; S.tipC=it.c; clearTimeout(hideT); rag.classList.remove('on'); say.classList.remove('on');
   const rs={yes:'Yes',partly:'Partly',no:'No',unclear:'Not said'}[it.rs]||'Not said';
   const foot=`<div class="foot"><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.o)} · ${esc(it.d)} ↗</a></div>`;
   tip.innerHTML=it.me?`<p class="q">${esc(it.s)}</p>${foot}`:`<p class="q">"${esc(it.q)}"</p><p class="p${it.k==='x'?' ex':''}">${esc(it.s||it.p)}</p>${foot}`;
