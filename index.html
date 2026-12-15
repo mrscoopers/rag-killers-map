@@ -103,7 +103,6 @@ a{color:inherit}
         <div class="st"><span class="hxl" style="background:#00A396">G</span><b>Generate</b>The model answers from it.</div>
       </div>
       <p>The R can be a vector index, BM25, a knowledge graph, web search, or an agent's tool call. The idea doesn't care which retriever you use.</p>
-      <p class="punch">For RAG to be dead, a model would have to answer about your private, changing data without looking anything up. 72 of the 82 posts on this map replace RAG with another way of retrieving.</p>
       <p class="src">Lewis et al., <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>, NeurIPS 2020.</p>
     </div></div></div>
   </div>
@@ -222,8 +221,8 @@ let hideT=null;
 function showTip(id,el){
   const it=D.byId[id]; clearTimeout(hideT); rag.classList.remove('on');
   const rs={yes:'Yes',partly:'Partly',no:'No',unclear:'Not said'}[it.rs]||'Not said';
-  tip.innerHTML=`<p class="q">"${esc(it.q)}"</p><p class="p${it.k==='x'?' ex':''}">${esc(it.s||it.p)}</p>
-   <div class="foot"><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.o)} · ${esc(it.d)} ↗</a></div>`;
+  const foot=`<div class="foot"><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.o)} · ${esc(it.d)} ↗</a></div>`;
+  tip.innerHTML=it.me?`<p class="q">${esc(it.s)}</p>${foot}`:`<p class="q">"${esc(it.q)}"</p><p class="p${it.k==='x'?' ex':''}">${esc(it.s||it.p)}</p>${foot}`;
   tip.classList.add('on');
   const fr=fig.getBoundingClientRect(), r=el.getBoundingClientRect();
   const x=r.left-fr.left+r.width/2, y=r.top-fr.top+r.height/2, tw=tip.offsetWidth, th=tip.offsetHeight;
